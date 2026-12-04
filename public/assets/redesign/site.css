@@ -111,3 +111,7 @@ html[lang=ur] :is(.inner-hero,.profile) h1{font-size:clamp(2.15rem,5vw,4.2rem)}
   .hero p{line-height:1.6}
 }
 @media(max-width:535px){.alumni-grid{grid-template-columns:1fr}.profile-identity{padding:13px}.profile-identity img{width:64px;height:64px}.footer-inner{flex-direction:column}}
+.invitation{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:start;padding:19px 24px}
+.invitation h2{margin:0;font-size:clamp(1.45rem,3vw,2.1rem)}
+.invitation .button{margin:0;flex:none}
+@media(max-width:535px){.invitation{flex-direction:column;text-align:center;padding:17px}}

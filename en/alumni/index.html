@@ -2,7 +2,7 @@
 
     const id = new URLSearchParams(location.search).get('alumni');
     if (valid.includes(id)) location.replace('./' + id + '/' + location.hash);
-  })();</script></main><footer class="footer"><div class="wrap footer-inner"><div><strong>Minhaj Model School</strong><p>Celebrating learning, memories and the people who started their journey here.</p></div><div><a href="../../en/">Home</a><a href="../../en/alumni/">Our Alumni</a></div></div></footer><script>
+  })();</script></main><footer class="footer"><div class="wrap footer-inner"><div><strong>Minhaj Model School</strong><p>Learning, character and community.</p></div><div><a href="../../en/">Home</a><a href="../../en/alumni/">Our Alumni</a></div></div></footer><script>
       const menu = document.querySelector('.mobile-nav');
       menu?.addEventListener('click', event => { if (event.target.closest('a')) menu.open = false; });
       menu?.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
