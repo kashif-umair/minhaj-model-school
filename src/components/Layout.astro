@@ -1,0 +1,55 @@
+---
+import { canonicalRoot, other, schoolCopy, ui } from '../data/site.js';
+
+const { lang, title, description, kind = 'home', slug = '' } = Astro.props;
+const t = ui[lang];
+const alt = other(lang);
+const prefix = kind === 'profile' ? '../../../' : kind === 'directory' ? '../../' : '../';
+const section = kind === 'home' ? '' : kind === 'directory' ? 'alumni/' : `alumni/${slug}/`;
+const sibling = `${prefix}${alt}/${section}`;
+const home = `${prefix}${lang}/`;
+const links = [
+  { href: home, label: t.home, current: kind === 'home' },
+  { href: home + '#our-story', label: t.story },
+  { href: home + '#values', label: t.values },
+  { href: home + 'alumni/', label: t.alumni, current: kind === 'directory' },
+];
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ur' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f6f1" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalRoot + lang + '/' + section} />
+    <link rel="alternate" hreflang="ur" href={canonicalRoot + 'ur/' + section} />
+    <link rel="alternate" hreflang="en" href={canonicalRoot + 'en/' + section} />
+    {kind !== 'profile' && <link rel="alternate" hreflang="x-default" href={canonicalRoot + (kind === 'directory' ? 'alumni.html' : '')} />}
+    <link rel="stylesheet" href={prefix + 'assets/redesign/site.css'} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="mast">
+      <div class="nav wrap">
+        <a class="brand" href={home}><span class="mark" aria-hidden="true">M</span><span><b>{t.school}</b>{lang === 'ur' && <small lang="en" dir="ltr">MINHAJ MODEL SCHOOL</small>}</span></a>
+        <nav class="links" aria-label={t.navigation}>{links.map(link => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}</nav>
+        <div class="nav-actions">
+          <details class="mobile-nav">
+            <summary aria-label={t.menu}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+            <nav aria-label={t.navigation}>{links.map(link => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}</nav>
+          </details>
+          <a class="lang" href={sibling} hreflang={alt} lang={alt}>{alt === 'en' ? 'English' : 'اردو'}</a>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="wrap"><slot /></main>
+    <footer class="footer"><div class="wrap footer-inner"><div><strong>{t.school}</strong><p>{schoolCopy[lang].footer}</p></div><div><a href={home}>{t.home}</a><a href={home + 'alumni/'}>{t.alumni}</a></div></div></footer>
+    <script is:inline>
+      const menu = document.querySelector('.mobile-nav');
+      menu?.addEventListener('click', event => { if (event.target.closest('a')) menu.open = false; });
+      menu?.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+    </script>
+  </body>
+</html>

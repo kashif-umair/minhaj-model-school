@@ -1,0 +1,24 @@
+---
+import Layout from '../../../components/Layout.astro';
+import alumni from '../../../data/alumni.js';
+import profileMeta from '../../../data/profile-meta.json';
+import { languages, ui } from '../../../data/site.js';
+export function getStaticPaths() {
+  return languages.flatMap(lang => alumni.map(person => ({ params: { lang, slug: person.id }, props: { person } })));
+}
+const { lang, slug } = Astro.params;
+const { person } = Astro.props;
+const p = person[lang];
+const t = ui[lang];
+---
+<Layout lang={lang} title={p.name + ' | ' + t.school} description={profileMeta[lang][slug]} kind="profile" slug={slug}>
+  <article class="profile block">
+    <a class="back" href="../"><span aria-hidden="true">{lang === 'ur' ? '→' : '←'}</span> {t.back}</a>
+    <header class="profile-head">
+      <img class="banner" src={'../../../' + person.banner} alt="" />
+      <div class="profile-identity"><img src={'../../../' + person.headshot} width="88" height="88" alt="" /><div><p class="kicker">{t.alumni}</p><h1>{p.name}</h1><p>{p.summary}</p></div></div>
+    </header>
+    <dl class="facts"><div><dt>{t.role}</dt><dd>{p.designation}</dd></div><div><dt>{t.company}</dt><dd>{p.company}</dd></div><div><dt>{t.years}</dt><dd><bdi>{person.years}</bdi></dd></div></dl>
+    <section class="biography"><h2>{t.bio}</h2><p>{p.description}</p></section>
+  </article>
+</Layout>

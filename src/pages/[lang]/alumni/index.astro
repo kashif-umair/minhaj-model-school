@@ -1,0 +1,30 @@
+---
+import Layout from '../../../components/Layout.astro';
+import alumni from '../../../data/alumni.js';
+import { languages, schoolCopy, ui } from '../../../data/site.js';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const { lang } = Astro.params;
+const copy = schoolCopy[lang];
+const t = ui[lang];
+const [heroLabel, heroHeading, heroText] = copy.alumniHero;
+const [introLabel, introHeading, introText] = copy.alumniIntro;
+const valid = alumni.map(person => person.id);
+---
+<Layout lang={lang} title={copy.listTitle} description={copy.listDescription} kind="directory">
+  <section class="hero inner-hero"><span class="pill"><span class="dot"></span>{heroLabel}</span><h1>{heroHeading}</h1><p>{heroText}</p></section>
+  <section class="block directory">
+    <div class="section-head"><p class="kicker">{introLabel}</p><h2>{introHeading}</h2><p>{introText}</p></div>
+    <ul class="alumni-grid" role="list">
+      {alumni.map(person => { const p = person[lang]; return <li class="card">
+        <a class="person-card" href={person.id + '/'}>
+          <div class="person-top"><img src={'../../' + person.headshot} width="72" height="72" alt="" loading="lazy" /><div><h3>{p.name}</h3><p>{p.designation} · {p.company}</p></div></div>
+          <p>{p.summary}</p><div class="person-bottom"><bdi>{person.years}</bdi><span>{t.profile} <span aria-hidden="true">{t.arrow}</span></span></div>
+        </a>
+      </li>; })}
+    </ul>
+  </section>
+  <script is:inline define:vars={{valid}}>
+    const id = new URLSearchParams(location.search).get('alumni');
+    if (valid.includes(id)) location.replace('./' + id + '/' + location.hash);
+  </script>
+</Layout>

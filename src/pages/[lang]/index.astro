@@ -1,0 +1,29 @@
+---
+import Layout from '../../components/Layout.astro';
+import { languages, schoolCopy, ui } from '../../data/site.js';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const { lang } = Astro.params;
+const t = ui[lang];
+const copy = schoolCopy[lang];
+const [storyLabel, storyHeading, ...storyParagraphs] = copy.story;
+const [valuesLabel, valuesHeading, valuesText] = copy.values;
+const [legacyLabel, legacyHeading, legacyText, legacyLink] = copy.legacy;
+---
+<Layout lang={lang} title={copy.homeTitle} description={copy.homeDescription}>
+  <section class="hero">
+    <span class="pill"><span class="dot"></span>{t.tag}</span>
+    <h1>{t.hero[0]} <em>{t.hero[1]}</em></h1>
+    <p>{t.summary}</p>
+    <div class="buttons"><a class="button primary" href="alumni/">{t.meet}<span aria-hidden="true">{t.arrow}</span></a><a class="button secondary" href="#our-story">{t.about}</a></div>
+  </section>
+  <figure class="art"><img src="../assets/redesign/learning.webp" width="1500" height="1000" alt={t.photoAlt} fetchpriority="high" /><figcaption>{t.photo}</figcaption></figure>
+  <section class="block" id="values">
+    <div class="section-head"><p class="kicker">{valuesLabel}</p><h2>{valuesHeading}</h2><p>{valuesText}</p></div>
+    <div class="features">{copy.cards.map(([heading,text], i) => <article class="card"><span class="num" aria-hidden="true">0{i+1}</span><h3>{heading}</h3><p>{text}</p></article>)}</div>
+  </section>
+  <section class="block story" id="our-story">
+    <div><p class="kicker">{storyLabel}</p><h2>{storyHeading}</h2></div>
+    <div>{storyParagraphs.map(p => <p>{p}</p>)}</div>
+  </section>
+  <section class="block invitation"><p class="kicker">{legacyLabel}</p><h2>{legacyHeading}</h2><p>{legacyText}</p><a class="button" href="alumni/">{legacyLink}</a></section>
+</Layout>
